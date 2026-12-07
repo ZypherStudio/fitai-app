@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@keyframes scanLine {
+  0% {
+    top: 8%;
+    opacity: 0.2;
+  }
+  50% {
+    top: 88%;
+    opacity: 0.9;
+  }
+  100% {
+    top: 8%;
+    opacity: 0.2;
+  }
+}
+
+.animate-scan-line {
+  animation: scanLine 2.4s ease-in-out infinite;
+}
+
+/* Stickman exercise animations */
+@keyframes stickSquat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(9px); }
+}
+@keyframes stickPushup {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(6px); }
+}
+@keyframes stickPullup {
+  0%, 100% { transform: translateY(5px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes stickJump {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-7px) scaleY(1.03); }
+}
+@keyframes stickCurl {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-42deg); }
+}
+@keyframes stickPlank {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-1.5px); }
+}
+
+.anim-squat { animation: stickSquat 1.6s ease-in-out infinite; }
+.anim-pushup { animation: stickPushup 1.5s ease-in-out infinite; }
+.anim-pullup { animation: stickPullup 1.8s ease-in-out infinite; }
+.anim-jump { animation: stickJump 0.9s ease-in-out infinite; }
+.anim-curl { transform-origin: 22px 28px; animation: stickCurl 1.4s ease-in-out infinite; }
+.anim-curl-r { transform-origin: 42px 28px; animation: stickCurl 1.4s ease-in-out infinite reverse; }
+.anim-plank { animation: stickPlank 2s ease-in-out infinite; }
+
+/* Hide scrollbars cleanly for mobile feel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
