@@ -16,12 +16,17 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onAu
   const [showAuthModal, setShowAuthModal] = useState<'login' | 'register' | null>(null);
   const [name, setName] = useState('Erdal');
   const [gender, setGender] = useState<GenderType>('male');
-  const [age, setAge] = useState(26);
-  const [heightCm, setHeightCm] = useState(178);
-  const [weightKg, setWeightKg] = useState(78);
-  const [targetWeightKg, setTargetWeightKg] = useState(73);
+  const [ageInput, setAgeInput] = useState('26');
+  const [heightInput, setHeightInput] = useState('178');
+  const [weightInput, setWeightInput] = useState('78');
+  const [targetWeightInput, setTargetWeightInput] = useState('73');
   const [goal, setGoal] = useState<GoalType>('lose');
   const [activity, setActivity] = useState<ActivityLevel>('moderate');
+
+  const age = Math.min(100, Math.max(10, parseInt(ageInput, 10) || 26));
+  const heightCm = Math.min(240, Math.max(100, parseInt(heightInput, 10) || 175));
+  const weightKg = Math.min(300, Math.max(30, parseFloat(weightInput) || 75));
+  const targetWeightKg = Math.min(300, Math.max(30, parseFloat(targetWeightInput) || 70));
 
   const targets = calculateNutritionTargets({
     gender,
@@ -360,8 +365,9 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onAu
                   <label className="text-xs font-bold text-gray-600 mb-1 block">Yaş</label>
                   <input
                     type="number"
-                    value={age}
-                    onChange={(e) => setAge(Math.max(14, Number(e.target.value)))}
+                    inputMode="numeric"
+                    value={ageInput}
+                    onChange={(e) => setAgeInput(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F7F9] border border-gray-200 text-sm font-bold"
                   />
                 </div>
@@ -369,8 +375,9 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onAu
                   <label className="text-xs font-bold text-gray-600 mb-1 block">Boy (cm)</label>
                   <input
                     type="number"
-                    value={heightCm}
-                    onChange={(e) => setHeightCm(Math.max(120, Number(e.target.value)))}
+                    inputMode="numeric"
+                    value={heightInput}
+                    onChange={(e) => setHeightInput(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F7F9] border border-gray-200 text-sm font-bold"
                   />
                 </div>
@@ -378,8 +385,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onAu
                   <label className="text-xs font-bold text-gray-600 mb-1 block">Güncel Kilo (kg)</label>
                   <input
                     type="number"
-                    value={weightKg}
-                    onChange={(e) => setWeightKg(Math.max(35, Number(e.target.value)))}
+                    step="0.1"
+                    inputMode="decimal"
+                    value={weightInput}
+                    onChange={(e) => setWeightInput(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F7F9] border border-gray-200 text-sm font-bold"
                   />
                 </div>
@@ -387,8 +396,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onAu
                   <label className="text-xs font-bold text-gray-600 mb-1 block">Hedef Kilo (kg)</label>
                   <input
                     type="number"
-                    value={targetWeightKg}
-                    onChange={(e) => setTargetWeightKg(Math.max(35, Number(e.target.value)))}
+                    step="0.1"
+                    inputMode="decimal"
+                    value={targetWeightInput}
+                    onChange={(e) => setTargetWeightInput(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F7F9] border border-gray-200 text-sm font-bold"
                   />
                 </div>

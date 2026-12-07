@@ -55,7 +55,8 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
   const [muscleFilter, setMuscleFilter] = useState('Tümü');
   const [bleStatus, setBleStatus] = useState<string>('');
   const [selectedMetId, setSelectedMetId] = useState(ACTIVITY_MET_LIST[3].id);
-  const [metDurationMin, setMetDurationMin] = useState(30);
+  const [metDurationInput, setMetDurationInput] = useState('30');
+  const metDurationMin = Math.max(1, parseInt(metDurationInput, 10) || 30);
   const [cardioLogs, setCardioLogs] = useState<{ label: string; minutes: number; calories: number }[]>([]);
 
   const activeMet = ACTIVITY_MET_LIST.find((a) => a.id === selectedMetId) || ACTIVITY_MET_LIST[0];
@@ -369,10 +370,9 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
           <div className="flex items-center bg-[#F6F7F9] border border-gray-200 rounded-2xl px-2.5">
             <input
               type="number"
-              min={5}
-              max={300}
-              value={metDurationMin}
-              onChange={(e) => setMetDurationMin(Math.max(1, Number(e.target.value)))}
+              inputMode="numeric"
+              value={metDurationInput}
+              onChange={(e) => setMetDurationInput(e.target.value)}
               className="w-full text-xs font-extrabold text-gray-900 bg-transparent focus:outline-none"
             />
             <span className="text-[10px] font-bold text-gray-400 ml-1">dk</span>
