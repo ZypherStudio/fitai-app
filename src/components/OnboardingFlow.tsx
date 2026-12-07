@@ -364,43 +364,49 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onAu
                 <div>
                   <label className="text-xs font-bold text-gray-600 mb-1 block">Yaş</label>
                   <input
-                    type="number"
+                    type="text"
                     inputMode="numeric"
                     value={ageInput}
-                    onChange={(e) => setAgeInput(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F7F9] border border-gray-200 text-sm font-bold"
+                    onFocus={(e) => e.target.select()}
+                    onChange={(e) => setAgeInput(e.target.value.replace(/[^0-9]/g, ''))}
+                    placeholder="Örn: 26"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F7F9] border border-gray-200 text-sm font-bold focus:outline-none focus:border-[#F05273]"
                   />
                 </div>
                 <div>
                   <label className="text-xs font-bold text-gray-600 mb-1 block">Boy (cm)</label>
                   <input
-                    type="number"
+                    type="text"
                     inputMode="numeric"
                     value={heightInput}
-                    onChange={(e) => setHeightInput(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F7F9] border border-gray-200 text-sm font-bold"
+                    onFocus={(e) => e.target.select()}
+                    onChange={(e) => setHeightInput(e.target.value.replace(/[^0-9]/g, ''))}
+                    placeholder="Örn: 178"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F7F9] border border-gray-200 text-sm font-bold focus:outline-none focus:border-[#F05273]"
                   />
                 </div>
                 <div>
                   <label className="text-xs font-bold text-gray-600 mb-1 block">Güncel Kilo (kg)</label>
                   <input
-                    type="number"
-                    step="0.1"
+                    type="text"
                     inputMode="decimal"
                     value={weightInput}
-                    onChange={(e) => setWeightInput(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F7F9] border border-gray-200 text-sm font-bold"
+                    onFocus={(e) => e.target.select()}
+                    onChange={(e) => setWeightInput(e.target.value.replace(',', '.').replace(/[^0-9.]/g, ''))}
+                    placeholder="Örn: 78"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F7F9] border border-gray-200 text-sm font-bold focus:outline-none focus:border-[#F05273]"
                   />
                 </div>
                 <div>
                   <label className="text-xs font-bold text-gray-600 mb-1 block">Hedef Kilo (kg)</label>
                   <input
-                    type="number"
-                    step="0.1"
+                    type="text"
                     inputMode="decimal"
                     value={targetWeightInput}
-                    onChange={(e) => setTargetWeightInput(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F7F9] border border-gray-200 text-sm font-bold"
+                    onFocus={(e) => e.target.select()}
+                    onChange={(e) => setTargetWeightInput(e.target.value.replace(',', '.').replace(/[^0-9.]/g, ''))}
+                    placeholder="Örn: 73"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F7F9] border border-gray-200 text-sm font-bold focus:outline-none focus:border-[#F05273]"
                   />
                 </div>
               </div>
